@@ -30,7 +30,7 @@ Without the portal, the page has no bus. File functions still work.
 - Rows are sources. Columns are destinations.
 - A filled orange cell is a route.
 - The header shows the number of active routes.
-- **Discovered** lists routers that the bus knows. The list is read only.
+- **Discovered** lists routers that the bus knows. The list is read-only.
 - The **?** button at the bottom left (or F1) lists inputs, outputs and controls.
 
 ## Operate
