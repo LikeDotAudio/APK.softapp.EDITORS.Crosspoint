@@ -86,3 +86,26 @@ The copies are generated. Do not edit them here. The source is `shared/` in the 
 ## Launcher entry and tests
 
 `display.json` names the launcher entry. `npm test` runs `node --test` (`package.json`).
+
+## Audit additions
+
+| Item | Content | Kept at |
+|---|---|---|
+| Block keys | `type`, `sources[]` (strings), `destinations[]` (strings), `matrix[source][destination]` (boolean) | `js/crosspointModel.js:56` |
+| Load rule | a block without both lists is refused; missing cells are off | `js/crosspointModel.js:65` |
+| New grid | 8×8 with a 1:1 diagonal; a new size starts again with the diagonal | `js/crosspointModel.js:7`, `js/crosspointApp.js:83` |
+| Save meta | `{title: Matrix S×D, filename: matrix}` | `js/crosspointApp.js:107` |
+| IFC spine | site, building, storey "Routing"; millimetre | `js/crosspointIfc.js:75` |
+| GlobalIds | `ifcGuid('crosspoint', <file stem>, …)`; the type uses `ifcGuid('crosspoint-type', 'S×D')` | `js/crosspointIfc.js:59`, `js/crosspointIfc.js:93` |
+| Ports | source `SINK`, `APK_Terminal {TerminalId I<n>, Side input, Group sources}`; destination `SOURCE`, `O<n>`, `output`, `destinations`; both `CABLE`/`AUDIOVISUAL` with `PortNumber` | `js/crosspointIfc.js:103` |
+| Routes | `APK_CrosspointRoute.RoutedFrom` on each destination port: the source TerminalIds. Not an `IfcRelConnectsPorts` | `js/crosspointIfc.js:121` |
+| Read rule | the first `IfcAudioVisualAppliance` SWITCHER with ports; ports sorted by `PortNumber` | `js/crosspointIfc.js:146` |
+| Table ids | `crosspoint-matrix`, `crosspoint-destinations`, `crosspoint-discovered` | `js/crosspointApp.js:138`, `js/crosspointApp.js:149`, `js/crosspointApp.js:50` |
+| Global | `window.crosspointApp` | `js/crosspointApp.js:187` |
+| `config/discovery.json` | `kinds`: `nmos`, `ember`, `router`, `matrix` | `config/discovery.json:3` |
+
+## Audit coverage
+
+Read in full: `js/crosspointModel.js`, `js/crosspointApp.js`, `js/crosspointIfc.js`, `config/discovery.json`, `display.json`.
+Read in part: `index.html` (ids and script tags).
+Not read: `css/theme.css`, `package.json`, `README.md`, `scripts/vendor-ifc.mjs` (same bytes, read in EDITORS.AdapterBuddy), `tests/`, `vendor/`.
